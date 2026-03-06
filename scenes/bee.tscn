@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cbsc2x8n1iqvq"]
+
+[ext_resource type="Script" uid="uid://bb3qx5w3bmmk0" path="res://scenes/bee.gd" id="1_ogg2i"]
+[ext_resource type="Texture2D" uid="uid://cmlt5c4ma3gsq" path="res://assets/kenney_platformerpack/PNG/Enemies/bee.png" id="1_vie5o"]
+[ext_resource type="Texture2D" uid="uid://ceubp61yw13o4" path="res://assets/kenney_platformerpack/PNG/Enemies/bee_move.png" id="2_ogg2i"]
+[ext_resource type="Texture2D" uid="uid://dkrlysd5dbivu" path="res://assets/kenney_platformerpack/PNG/Enemies/bee_dead.png" id="2_qf6nb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xfac4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qf6nb")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vie5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ogg2i")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1q2x0"]
+radius = 13.0
+height = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vie5o"]
+radius = 15.0
+
+[node name="bee" type="CharacterBody2D" unique_id=2137230695]
+script = ExtResource("1_ogg2i")
+speed = null
+
+[node name="animator" type="AnimatedSprite2D" parent="." unique_id=1780856181]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_xfac4")
+animation = &"dead"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=606460523]
+position = Vector2(1, 6)
+shape = SubResource("CapsuleShape2D_1q2x0")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=292165826]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1934479960]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_vie5o")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

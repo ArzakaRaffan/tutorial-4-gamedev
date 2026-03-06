@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://rqdt4sx6sfn2"]
+
+[ext_resource type="Texture2D" uid="uid://1cmkdw30hlrq" path="res://assets/kenney_platformerpack/Spritesheets/spritesheet_gr_snow.png" id="1_ba0x2"]
+[ext_resource type="Script" uid="uid://bblai4malwrbk" path="res://scenes/platform.gd" id="1_nlgqw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlgqw"]
+texture = ExtResource("1_ba0x2")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 2.4199982, 23.716003, 46.948006, -64, 64, -64, -12.099998)
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_507ja"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_nlgqw")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlgqw"]
+size = Vector2(235, 20)
+
+[node name="Platform" type="Node2D" unique_id=1812872667]
+script = ExtResource("1_nlgqw")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=280756047]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray(0, 0, 254, 255, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 255, 255, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_507ja")
+
+[node name="platform_area" type="Area2D" parent="." unique_id=1698291402]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platform_area" unique_id=705147832]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_nlgqw")

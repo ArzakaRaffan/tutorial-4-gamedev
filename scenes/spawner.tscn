@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cwusc4sygc04t"]
+
+[ext_resource type="Script" uid="uid://bm4rfm2jkrx0n" path="res://scenes/spawner.gd" id="1_2vbf6"]
+[ext_resource type="PackedScene" uid="uid://vndehr6ncxge" path="res://scenes/falling_fish.tscn" id="2_ik2nu"]
+
+[node name="spawner" type="Node2D" unique_id=1094774478]
+script = ExtResource("1_2vbf6")
+obstacle = ExtResource("2_ik2nu")

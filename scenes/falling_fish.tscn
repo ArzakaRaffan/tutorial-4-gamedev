@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://vndehr6ncxge"]
+
+[ext_resource type="Texture2D" uid="uid://bpomp7laf2qmf" path="res://assets/kenney_platformerpack/PNG/Enemies/fishBlue_dead.png" id="1_8g1cx"]
+[ext_resource type="Script" uid="uid://cdrmnsgjvttnr" path="res://scenes/falling_fish.gd" id="1_vrf3d"]
+[ext_resource type="Script" uid="uid://d3jgtiep52pq4" path="res://scenes/area_fish.gd" id="3_vrf3d"]
+
+[node name="FallingFish" type="RigidBody2D" unique_id=478241989]
+script = ExtResource("1_vrf3d")
+
+[node name="FishBlueDead" type="Sprite2D" parent="." unique_id=578000354]
+texture_filter = 1
+texture = ExtResource("1_8g1cx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1549182092]
+script = ExtResource("3_vrf3d")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1480556588]
+polygon = PackedVector2Array(-3, -56, 17, -36, 7, -24, 13, -17, 28, -23, 41, 19, 26, 25, 24, 40, 13, 51, -5, 54, -13, 52, -10, 42, -18, 34, -26, 39, -31, 29, -41, 23, -30, -18, -19, -15, -11, -23, -21, -39)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1480900024]
+polygon = PackedVector2Array(-16, -15, -22, 12, -4, 32, 20, 16, 12, -15)
+disabled = true
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

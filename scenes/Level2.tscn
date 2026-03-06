@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dyg3yqhjwuwxo"]
+
+[ext_resource type="Script" uid="uid://b8n7emak6swiv" path="res://scenes/level_2.gd" id="1_qe5b6"]
+[ext_resource type="PackedScene" uid="uid://rqdt4sx6sfn2" path="res://scenes/platform.tscn" id="2_kkoku"]
+[ext_resource type="PackedScene" uid="uid://bc2fujtl13g10" path="res://scenes/Player.tscn" id="2_l6gr7"]
+[ext_resource type="Script" uid="uid://bui3x3renmsds" path="res://scenes/platform_spawner.gd" id="3_l6gr7"]
+[ext_resource type="Texture2D" uid="uid://ch5ret1dd7qk3" path="res://assets/kenney_platformerpack/PNG/Backgrounds/blue_grass.png" id="3_qe5b6"]
+[ext_resource type="Script" uid="uid://hltlism13odk" path="res://scenes/bee_spawner.gd" id="4_4p0dt"]
+[ext_resource type="PackedScene" uid="uid://cbsc2x8n1iqvq" path="res://scenes/bee.tscn" id="5_qwp14"]
+[ext_resource type="Texture2D" uid="uid://cmlt5c4ma3gsq" path="res://assets/kenney_platformerpack/PNG/Enemies/bee.png" id="8_xpq2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xpq2v"]
+size = Vector2(1305, 50)
+
+[node name="Level2" type="Node2D" unique_id=265086882]
+script = ExtResource("1_qe5b6")
+
+[node name="Platform" parent="." unique_id=1812872667 instance=ExtResource("2_kkoku")]
+position = Vector2(873, 416)
+
+[node name="Platform3" parent="." unique_id=1395346958 instance=ExtResource("2_kkoku")]
+position = Vector2(132, 503)
+
+[node name="Platform2" parent="." unique_id=904870485 instance=ExtResource("2_kkoku")]
+position = Vector2(1505, 210)
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=209708810]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1806820068]
+offset_left = -30.0
+offset_top = -184.0
+offset_right = 1186.0
+offset_bottom = 840.0
+texture = ExtResource("3_qe5b6")
+
+[node name="BeeSpawner" type="Node2D" parent="." unique_id=739483680]
+position = Vector2(6, 10)
+script = ExtResource("4_4p0dt")
+bees = Array[PackedScene]([ExtResource("5_qwp14")])
+
+[node name="Timer" type="Timer" parent="BeeSpawner" unique_id=224266627]
+wait_time = 3.0
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="BeeSpawner" unique_id=499440068]
+position = Vector2(1349, 415)
+
+[node name="PlatformSpawner" type="Node2D" parent="." unique_id=445199900]
+position = Vector2(5, 0)
+script = ExtResource("3_l6gr7")
+platforms = Array[PackedScene]([ExtResource("2_kkoku")])
+
+[node name="Timer" type="Timer" parent="PlatformSpawner" unique_id=2141899602]
+wait_time = 3.0
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="PlatformSpawner" unique_id=1943517648]
+position = Vector2(1369, 419)
+
+[node name="Player" parent="." unique_id=433089197 instance=ExtResource("2_l6gr7")]
+position = Vector2(81, 455)
+
+[node name="bees_killed" type="Label" parent="." unique_id=160363545]
+offset_left = 966.0
+offset_top = 34.0
+offset_right = 1538.0
+offset_bottom = 716.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 500
+text = "0"
+horizontal_alignment = 1
+
+[node name="Bee" type="Sprite2D" parent="." unique_id=1532698848]
+texture_filter = 1
+position = Vector2(1085.9999, 62.000008)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_xpq2v")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=474459327]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=135322900]
+position = Vector2(598, 726)
+shape = SubResource("RectangleShape2D_xpq2v")
+
+[connection signal="timeout" from="BeeSpawner/Timer" to="BeeSpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="PlatformSpawner/Timer" to="PlatformSpawner" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
